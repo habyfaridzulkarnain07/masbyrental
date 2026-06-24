@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pemesanan Rental Mobil - masby.rental</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-black text-amber-500 tracking-wider">
+                masby<span class="text-gray-900">.rental</span>
+            </a>
+            <a href="index.html" class="text-sm font-semibold text-gray-600 hover:text-amber-500 transition">
+                <i class="fas fa-arrow-left mr-1"></i> Kembali ke Beranda
+            </a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-10 max-w-4xl">
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 grid grid-cols-1 md:grid-cols-3">
+            
+            <div class="bg-amber-500 text-white p-8 md:col-span-1 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-xl font-extrabold mb-6 flex items-center gap-2">
+                        <i class="fas fa-file-invoice-dollar"></i> Ringkasan Sewa
+                    </h3>
+                    <div class="space-y-4 text-sm bg-amber-600 bg-opacity-40 p-4 rounded-xl">
+                        <div>
+                            <span class="block opacity-75 text-xs">Mobil Pilihan:</span>
+                            <span id="summary-car" class="font-bold text-lg">-</span>
+                        </div>
+                        <div>
+                            <span class="block opacity-75 text-xs">Harga Dasar:</span>
+                            <span id="summary-price" class="font-bold">-</span>
+                        </div>
+                        <div>
+                            <span class="block opacity-75 text-xs">Durasi Sewa:</span>
+                            <span id="summary-days" class="font-bold">1 Hari</span>
+                        </div>
+                        <div>
+                            <span class="block opacity-75 text-xs">Layanan Tambahan:</span>
+                            <span id="summary-driver" class="font-bold">Tanpa Sopir</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-amber-400">
+                    <span class="block opacity-75 text-xs">Total Pembayaran:</span>
+                    <span id="summary-total" class="text-2xl font-black text-white">Rp 0</span>
+                </div>
+            </div>
+
+            <div class="p-8 md:col-span-2">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Formulir Data Pemesan</h2>
+                
+                <form id="rental-form" onsubmit="handlePayment(event)" class="space-y-5">
+                    
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Nama Lengkap sesuai KTP</label>
+                        <input type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-amber-500 focus:outline-none transition">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">Nomor WhatsApp</label>
+                            <input type="tel" required placeholder="081234567xxx" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-amber-500 focus:outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">Alamat Email</label>
+                            <input type="email" required placeholder="budi@email.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-amber-500 focus:outline-none transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">Durasi Sewa (Hari)</label>
+                            <input type="number" id="input-days" min="1" value="1" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-500 focus:outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">Layanan Sopir</label>
+                            <select id="input-driver" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-500 focus:outline-none transition">
+                                <option value="0">Lepas Kunci (Tanpa Sopir)</option>
+                                <option value="150000">Dengan Sopir (+Rp 150.000 / Hari)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-3">Metode Pembayaran</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            
+                            <label class="border-2 border-gray-200 hover:border-amber-500 rounded-xl p-3 flex items-center justify-between cursor-pointer transition">
+                                <span class="flex items-center gap-2 text-sm font-semibold">
+                                    <i class="fas fa-university text-gray-500"></i> Bank BCA
+                                </span>
+                                <input type="radio" name="payment_method" value="bca" checked class="accent-amber-500">
+                            </label>
+
+                            <label class="border-2 border-gray-200 hover:border-amber-500 rounded-xl p-3 flex items-center justify-between cursor-pointer transition">
+                                <span class="flex items-center gap-2 text-sm font-semibold">
+                                    <i class="fas fa-university text-gray-500"></i> Bank Mandiri
+                                </span>
+                                <input type="radio" name="payment_method" value="mandiri" class="accent-amber-500">
+                            </label>
+
+                            <label class="border-2 border-gray-200 hover:border-amber-500 rounded-xl p-3 flex items-center justify-between cursor-pointer transition">
+                                <span class="flex items-center gap-2 text-sm font-semibold">
+                                    <i class="fas fa-qrcode text-gray-500"></i> QRIS / E-Wallet
+                                </span>
+                                <input type="radio" name="payment_method" value="qris" class="accent-amber-500">
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-black py-4 rounded-xl text-lg shadow-md transition flex items-center justify-center gap-2">
+                            <i class="fas fa-wallet"></i> Bayar Sekarang
+                        </button>
+                        <p class="text-center text-xs text-gray-400 mt-3">Dengan menekan tombol, Anda akan dialihkan ke halaman instruksi pembayaran.</p>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-500 py-6 text-center text-xs border-t border-gray-800 mt-20">
+        <p>&copy; 2026 masby.rental. Hak Cipta Dilindungi Undang-Undang.</p>
+    </footer>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const carName = urlParams.get('mobil') || 'Mobil Pilihan';
+        const carPrice = parseInt(urlParams.get('harga')) || 350000;
+
+        const summaryCar = document.getElementById('summary-car');
+        const summaryPrice = document.getElementById('summary-price');
+        const summaryDays = document.getElementById('summary-days');
+        const summaryDriver = document.getElementById('summary-driver');
+        const summaryTotal = document.getElementById('summary-total');
+
+        const inputDays = document.getElementById('input-days');
+        const inputDriver = document.getElementById('input-driver');
+
+        // Menyimpan nilai total biaya global agar bisa dikirim ke halaman bayar
+        let globalTotalPayment = 0;
+
+        function formatRupiah(angka) {
+            return 'Rp ' + angka.toLocaleString('id-ID');
+        }
+
+        function calculateTotal() {
+            const days = parseInt(inputDays.value) || 1;
+            const driverCost = parseInt(inputDriver.value);
+            
+            globalTotalPayment = (carPrice * days) + (driverCost * days);
+
+            summaryCar.innerText = carName;
+            summaryPrice.innerText = `${formatRupiah(carPrice)} / hari`;
+            summaryDays.innerText = `${days} Hari`;
+            summaryDriver.innerText = driverCost > 0 ? "Dengan Sopir" : "Tanpa Sopir";
+            summaryTotal.innerText = formatRupiah(globalTotalPayment);
+        }
+
+        inputDays.addEventListener('input', calculateTotal);
+        inputDriver.addEventListener('change', calculateTotal);
+
+        calculateTotal();
+
+        // LOGIKA PINDAH KE HALAMAN BAYAR.HTML SESUAI METODE PILIHAN
+        function handlePayment(event) {
+            event.preventDefault(); 
+            
+            // Mengambil value dari metode pembayaran yang dicheck (bca / mandiri / qris)
+            const selectedPayment = document.querySelector('input[name="payment_method"]:checked').value;
+            
+            // Membuat query parameter baru untuk dikirim ke bayar.html
+            const targetUrl = `bayar.html?mobil=${encodeURIComponent(carName)}&total=${globalTotalPayment}&metode=${selectedPayment}`;
+            
+            // Redirect langsung ke halaman bayar.html
+            window.location.href = targetUrl;
+        }
+    </script>
+</body>
+</html>

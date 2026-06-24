@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Armada - mMsby.rental</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .car-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .car-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-black text-amber-500 tracking-wider">
+                masby<span class="text-gray-900">.rental</span>
+            </a>
+            <nav class="hidden md:flex space-x-6 font-semibold text-gray-700">
+                <a href="index.html" class="hover:text-amber-500 transition">Home</a>
+                <a href="#" class="text-amber-500">Katalog Armada</a>
+                <a href="index.html#layanan" class="hover:text-amber-500 transition">Layanan</a>
+                <a href="#kontak" class="hover:text-amber-500 transition">Kontak</a>
+            </nav>
+            <a href="index.html" class="text-gray-600 hover:text-amber-500 font-bold flex items-center gap-2 transition text-sm">
+                <i class="fas fa-arrow-left"></i> Kembali ke Beranda
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-10 max-w-7xl">
+        
+        <div class="mb-8 border-b border-gray-200 pb-6 flex flex-col md:flex-row md:justify-between md:items-end gap-4">
+            <div>
+                <h1 class="text-3xl font-black text-gray-900 tracking-tight">Katalog Armada Mobil</h1>
+                <p class="text-gray-500 mt-1">Total 12 unit kendaraan terawat siap melayani perjalanan Anda.</p>
+            </div>
+            
+            <div class="flex flex-wrap gap-2 text-sm font-medium">
+                <button onclick="filterCar('all')" class="filter-btn px-4 py-2 rounded-full bg-amber-500 text-white shadow-sm transition">Semua</button>
+                <button onclick="filterCar('family')" class="filter-btn px-4 py-2 rounded-full bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 transition">Keluarga (MPV)</button>
+                <button onclick="filterCar('suv')" class="filter-btn px-4 py-2 rounded-full bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 transition">Gagah (SUV)</button>
+                <button onclick="filterCar('city')" class="filter-btn px-4 py-2 rounded-full bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 transition">City Car</button>
+                <button onclick="filterCar('group')" class="filter-btn px-4 py-2 rounded-full bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 transition">Rombongan</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            
+            <div class="car-card bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200" data-category="family">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/2022_Toyota_Avanza_1.5_G_Toyota_Safety_Sense_W101RE_%2820220403%29.jpg/960px-2022_Toyota_Avanza_1.5_G_Toyota_Safety_Sense_W101RE_%28202204g03%29.jp" alt="Toyota Avanza" class="w-full h-44 object-cover">
+                <div class="p-5">
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-md">MPV</span>
+                    <h3 class="text-lg font-bold mt-2 mb-1">Toyota Avanza</h3>
+                    <div class="flex gap-4 text-xs text-gray-500 mb-4">
+                        <span><i class="fas fa-user-friends text-amber-500 mr-1"></i> 7 Kursi</span>
+                        <span><i class="fas fa-cog text-amber-500 mr-1"></i> Manual</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                        <div><span class="text-xs text-gray-400 block">Harga/24 Jam</span><span class="text-lg font-black text-amber-500">Rp 350k</span></div>
+                        <a href="sewa.html?mobil=Toyota Avanza" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-xl text-xs transition shadow-sm">Sewa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200" data-category="family">
+                <img src="https://moladin.com/wp-content/uploads/2025/11/modifikasi-innova-reborn-Moladin.webp" alt="Innova Reborn" class="w-full h-44 object-cover">
+                <div class="p-5">
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-md">Premium MPV</span>
+                    <h3 class="text-lg font-bold mt-2 mb-1">Innova Reborn</h3>
+                    <div class="flex gap-4 text-xs text-gray-500 mb-4">
+                        <span><i class="fas fa-user-friends text-amber-500 mr-1"></i> 7 Kursi</span>
+                        <span><i class="fas fa-cog text-amber-500 mr-1"></i> Matic</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                        <div><span class="text-xs text-gray-400 block">Harga/24 Jam</span><span class="text-lg font-black text-amber-500">Rp 650k</span></div>
+                        <a href="sewa.html?mobil=Innova Reborn" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-xl text-xs transition shadow-sm">Sewa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200" data-category="group">
+                <img src="https://jakartarentbus.com/wp-content/uploads/2024/11/alasan-memilih-mobil-Hiace.png" alt="Hiace Commuter" class="w-full h-44 object-cover">
+                <div class="p-5">
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-md">Microbus</span>
+                    <h3 class="text-lg font-bold mt-2 mb-1">Hiace Commuter</h3>
+                    <div class="flex gap-4 text-xs text-gray-500 mb-4">
+                        <span><i class="fas fa-user-friends text-amber-500 mr-1"></i> 15 Kursi</span>
+                        <span><i class="fas fa-cog text-amber-500 mr-1"></i> Manual</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                        <div><span class="text-xs text-gray-400 block">Harga/24 Jam</span><span class="text-lg font-black text-amber-500">Rp 1.100k</span></div>
+                        <a href="sewa.html?mobil=Hiace Commuter" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-xl text-xs transition shadow-sm">Sewa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200" data-category="family">
+                <img src="https://indomobilindo.com/wp-content/uploads/2023/01/Toyota-Alphard-2.5-G-2018-01.webp" alt="Toyota Alphard" class="w-full h-44 object-cover">
+                <div class="p-5">
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-md">Luxury MPV</span>
+                    <h3 class="text-lg font-bold mt-2 mb-1">Toyota Alphard</h3>
+                    <div class="flex gap-4 text-xs text-gray-500 mb-4">
+                        <span><i class="fas fa-user-friends text-amber-500 mr-1"></i> 7 Kursi</span>
+                        <span><i class="fas fa-cog text-amber-500 mr-1"></i> Matic</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                        <div><span class="text-xs text-gray-400 block">Harga/24 Jam</span><span class="text-lg font-black text-amber-500">Rp 2.500k</span></div>
+                        <a href="sewa.html?mobil=Toyota Alphard" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-xl text-xs transition shadow-sm">Sewa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200" data-category="city">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/2023_Honda_Brio_Satya_E_%28front_left%29%2C_Citraland%2C_West_Surabaya.jpg/960px-2023_Honda_Brio_Satya_E_%28front_left%29%2C_Citraland%2C_West_Surabaya.jpg" alt="Honda Brio" class="w-full h-44 object-cover">
+                <div class="p-5">
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-md">City Car</span>
+                    <h3 class="text-lg font-bold mt-2 mb-1">Honda Brio</h3>
+                    <div class="flex gap-4 text-xs text-gray-500 mb-4">
+                        <span><i class="fas fa-user-friends text-amber-500 mr-1"></i> 5 Kursi</span>
+                        <span><i class="fas fa-cog text-amber-500 mr-1"></i> Manual</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                        <div><span class="text-xs text-gray-400 block">Harga/24 Jam</span><span class="text-lg font-black text-amber-500">Rp 275k</span></div>
+                        <a href="sewa.html?mobil=Honda Brio" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-xl text-xs transition shadow-sm">Sewa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200" data-category="suv">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/2023_Mitsubishi_Pajero_Sport_2.4_Dakar_4x2_%28front%29%2C_Citraland%2C_West_Surabaya.jpg/1920px-2023_Mitsubishi_Pajero_Sport_2.4_Dakar_4x2_%28front%29%2C_Citraland%2C_West_Surabaya.jpg" alt="Mitsubishi Pajero" class="w-full h-44 object-cover">
+                <div class="p-5">
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-md">SUV</span>
+                    <h3 class="text-lg font-bold mt-2 mb-1">Mitsubishi Pajero</h3>
+                    <div class="flex gap-4 text-xs text-gray-500 mb-4">
+                        <span><i class="fas fa-user-friends text-amber-500 mr-1"></i> 7 Kursi</span>
+                        <span><i class="fas fa-cog text-amber-500 mr-1"></i> Matic</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                        <div><span class="text-xs text-gray-400 block">Harga/24 Jam</span><span class="text-lg font-black text-amber-500">Rp 1.200k</span></div>
+                        <a href="sewa.html?mobil=Mitsubishi Pajero" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-xl text-xs transition shadow-sm">Sewa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200" data-category="suv">
+                <img src="https://asset.tribunnews.com/FT6HUc48GJo-tnAzmFkV46YZQu4=/1200x675/filters:upscale():quality(30):format(webp):focal(0.5x0.5:0.5x0.5)/babel/foto/bank/originals/20260220_Toyota-New-Fortuner.jpg" alt="Toyota Fortuner" class="w-full h-44 object-cover">
+                <div class="p-5">
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-md">SUV</span>
+                    <h3 class="text-lg font-bold mt-2 mb-1">Fortuner VRZ</h3>
+                    <div class="flex gap-4 text-xs text-gray-500 mb-4">
+                        <span><i class="fas fa-user-friends text-amber-500 mr-1"></i> 7 Kursi</span>
+                        <span><i class="fas fa-cog text-amber-500 mr-1"></i> Matic</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                        <div><span class="text-xs text-gray-400 block">Harga/24 Jam</span><span class="text-lg font-black text-amber-500">Rp 1.200k</span></div>
+                        <a href="sewa.html?mobil=Fortuner VRZ" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-xl text-xs transition shadow-sm">Sewa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200" data-category="family">
+                <img src="https://autopedia.id/images/blog/656d8fbbd6cdf.webp" alt="Daihatsu Xenia" class="w-full h-44 object-cover">
+                <div class="p-5">
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-md">MPV</span>
+                    <h3 class="text-lg font-bold mt-2 mb-1">Daihatsu Xenia</h3>
+                    <div class="flex gap-4 text-xs text-gray-500 mb-4">
+                        <span><i class="fas fa-user-friends text-amber-500 mr-1"></i> 7 Kursi</span>
+                        <span><i class="fas fa-cog text-amber-500 mr-1"></i> Manual</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                        <div><span class="text-xs text-gray-400 block">Harga/24 Jam</span><span class="text-lg font-black text-amber-500">Rp 350k</span></div>
+                        <a href="sewa.html?mobil=Daihatsu Xenia" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-xl text-xs transition shadow-sm">Sewa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200" data-category="family">
+                <img src="https://suzukicdn.com/uploads/news/9-tahun-bersama-ertiga-jadi-mobil-kebanggaan-keluarga-indonesia.webp" alt="Suzuki Ertiga" class="w-full h-44 object-cover">
+                <div class="p-5">
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-md">MPV</span>
+                    <h3 class="text-lg font-bold mt-2 mb-1">Suzuki Ertiga</h3>
+                    <div class="flex gap-4 text-xs text-gray-500 mb-4">
+                        <span><i class="fas fa-user-friends text-amber-500 mr-1"></i> 7 Kursi</span>
+                        <span><i class="fas fa-cog text-amber-500 mr-1"></i> Matic</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                        <div><span class="text-xs text-gray-400 block">Harga/24 Jam</span><span class="text-lg font-black text-amber-500">Rp 400k</span></div>
+                        <a href="sewa.html?mobil=Suzuki Ertiga" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-xl text-xs transition shadow-sm">Sewa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200" data-category="family">
+                <img src="https://setirkanan.co.id/_next/image?url=https%3A%2F%2Fcdn.setirkanan.co.id%2Fimages%2F2023%2F05%2F17%2Fee9cf9e2d8c7574894b72d8e62e03ec3b88a3961%2Fmobilio.jpeg&w=1920&q=75" alt="Honda Mobilio" class="w-full h-44 object-cover">
+                <div class="p-5">
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-md">MPV</span>
+                    <h3 class="text-lg font-bold mt-2 mb-1">Honda Mobilio</h3>
+                    <div class="flex gap-4 text-xs text-gray-500 mb-4">
+                        <span><i class="fas fa-user-friends text-amber-500 mr-1"></i> 7 Kursi</span>
+                        <span><i class="fas fa-cog text-amber-500 mr-1"></i> Manual</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                        <div><span class="text-xs text-gray-400 block">Harga/24 Jam</span><span class="text-lg font-black text-amber-500">Rp 375k</span></div>
+                        <a href="sewa.html?mobil=Honda Mobilio" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-xl text-xs transition shadow-sm">Sewa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200" data-category="group">
+                <img src="https://assets.pikiran-rakyat.com/crop/0x0:0x0/1200x675/webp/photo/2026/04/05/1302740306.jpg" alt="Toyota Hiace Premio" class="w-full h-44 object-cover">
+                <div class="p-5">
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-md">Luxury Microbus</span>
+                    <h3 class="text-lg font-bold mt-2 mb-1">Hiace Premio</h3>
+                    <div class="flex gap-4 text-xs text-gray-500 mb-4">
+                        <span><i class="fas fa-user-friends text-amber-500 mr-1"></i> 11 Kursi</span>
+                        <span><i class="fas fa-cog text-amber-500 mr-1"></i> Manual</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                        <div><span class="text-xs text-gray-400 block">Harga/24 Jam</span><span class="text-lg font-black text-amber-500">Rp 1.400k</span></div>
+                        <a href="sewa.html?mobil=Hiace Premio" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-xl text-xs transition shadow-sm">Sewa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200" data-category="family">
+                <img src="https://www.auksi.co.id/get-image/artikel/1718172251InnovaZenixHybridHargaInteriorExterior.jpg" alt="Toyota Innova Zenix" class="w-full h-44 object-cover">
+                <div class="p-5">
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-md">Hybrid MPV</span>
+                    <h3 class="text-lg font-bold mt-2 mb-1">Innova Zenix</h3>
+                    <div class="flex gap-4 text-xs text-gray-500 mb-4">
+                        <span><i class="fas fa-user-friends text-amber-500 mr-1"></i> 7 Kursi</span>
+                        <span><i class="fas fa-cog text-amber-500 mr-1"></i> Hybrid A/T</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                        <div><span class="text-xs text-gray-400 block">Harga/24 Jam</span><span class="text-lg font-black text-amber-500">Rp 850k</span></div>
+                        <a href="sewa.html?mobil=Innova Zenix" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-xl text-xs transition shadow-sm">sewa</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer id="kontak" class="bg-gray-900 text-gray-300 pt-12 pb-6 border-t-4 border-amber-500">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-sm">
+            <div>
+                <a href="#" class="text-xl font-black text-amber-500 tracking-wider block mb-3">
+                    masby<span class="text-white">.rental</span>
+                </a>
+                <p class="text-gray-400 leading-relaxed">
+                    Penyedia jasa sewa mobil terbaik dan terpercaya dengan armada lengkap untuk kebutuhan Anda.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-3">Kontak Layanan 24 Jam</h4>
+                <p class="text-gray-400"><i class="fas fa-map-marker-alt text-amber-500 mr-2"></i> Jl. Malioboro No. 123, Yogyakarta</p>
+                <p class="text-gray-400 mt-2"><i class="fas fa-phone-alt text-amber-500 mr-2"></i> +62 812-3456-7890</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-3">Keamanan Transaksi</h4>
+                <div class="flex gap-3 text-xl text-gray-500">
+                    <i class="fab fa-cc-visa hover:text-white transition"></i>
+                    <i class="fab fa-cc-mastercard hover:text-white transition"></i>
+                    <i class="fas fa-university hover:text-white transition"></i>
+                </div>
+            </div>
+        </div>
+        <hr class="border-gray-800">
+        <div class="container mx-auto px-4 pt-4 text-center text-xs text-gray-500">
+            <p>&copy; 2026 masby.rental. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function filterCar(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-white');
+                btn.classList.add('bg-white', 'text-gray-600', 'border-gray-200');
+            });
+            
+            event.currentTarget.classList.add('bg-amber-500', 'text-white');
+            event.currentTarget.classList.remove('bg-white', 'text-gray-600', 'border-gray-200');
+
+            const cards = document.querySelectorAll('.car-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

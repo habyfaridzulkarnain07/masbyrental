@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instruksi Pembayaran - masby.rental</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen justify-center items-center">
+
+    <main class="container mx-auto px-4 py-10 max-w-md">
+        <div class="bg-white p-6 rounded-3xl shadow-lg border border-gray-100 text-center space-y-6">
+            
+            <div class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-2xl mx-auto shadow-inner animate-pulse">
+                <i class="fas fa-wallet"></i>
+            </div>
+
+            <div>
+                <h1 class="text-2xl font-black text-gray-900 tracking-tight">Selesaikan Pembayaran</h1>
+                <p class="text-xs text-gray-400 mt-1">Sewa Armada: <span id="text-mobil" class="font-bold text-gray-700"></span></p>
+            </div>
+
+            <div id="info-bca" class="metode-box hidden bg-gray-50 p-4 rounded-2xl border border-dashed border-gray-300 space-y-2">
+                <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-full">Bank BCA</span>
+                <p class="text-2xl font-mono font-black text-gray-900 tracking-wider">8010-345-789</p>
+                <p class="text-xs text-gray-500 font-medium">a.n. PT MASBY RENTAL UTAMA</p>
+            </div>
+
+            <div id="info-mandiri" class="metode-box hidden bg-gray-50 p-4 rounded-2xl border border-dashed border-gray-300 space-y-2">
+                <span class="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs font-bold rounded-full">Bank Mandiri</span>
+                <p class="text-2xl font-mono font-black text-gray-900 tracking-wider">137-00-12345-678</p>
+                <p class="text-xs text-gray-500 font-medium">a.n. PT MASBY RENTAL UTAMA</p>
+            </div>
+
+            <div id="info-qris" class="metode-box hidden bg-gray-50 p-4 rounded-2xl border border-dashed border-gray-300 text-center space-y-3">
+                <span class="px-3 py-1 bg-red-100 text-red-700 text-xs font-bold rounded-full">QRIS / E-Wallet</span>
+                <div class="w-40 h-40 bg-white p-2 border mx-auto rounded-xl shadow-sm flex items-center justify-center font-bold text-xs text-gray-400">
+                     <i class="fas fa-qrcode text-5xl text-gray-700"></i>
+                </div>
+                <p class="text-xs font-bold text-gray-700">NMK: MASBY RENTAL ONLINE</p>
+            </div>
+
+            <div class="p-3 bg-amber-50 text-amber-800 text-xs text-left rounded-xl flex gap-2">
+                <i class="fas fa-info-circle text-base shrink-0 mt-0.5"></i>
+                <p>Silakan lakukan transfer. Sistem kami akan mendeteksi transaksi Anda secara otomatis dalam waktu 1-3 menit.</p>
+            </div>
+
+            <div class="pt-2 space-y-2">
+                <button onclick="konfirmasiWA()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-4 rounded-xl transition shadow-md flex justify-center items-center gap-2 text-sm">
+                    <i class="fab fa-whatsapp text-lg"></i> Konfirmasi Via WhatsApp
+                </button>
+                <a href="index.html" class="block text-xs text-gray-400 hover:text-amber-500 font-semibold py-2 transition">
+                    Kembali ke Beranda
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let namaMobilGlobal = "";
+        let metodeGlobal = "";
+
+        // TANGKAP DATA JAVASCRIPT SAAT HALAMAN DIBUKA
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            namaMobilGlobal = urlParams.get('mobil') || "Mobil Pilihan";
+            metodeGlobal = urlParams.get('metode'); // Berisi: 'bca', 'mandiri', atau 'qris'
+
+            // Tampilkan teks nama mobil pilihan
+            document.getElementById('text-mobil').innerText = decodeURIComponent(namaMobilGlobal);
+
+            // Tampilkan kotak info rekening khusus yang dipilih saja
+            if (metodeGlobal) {
+                const targetBox = document.getElementById(`info-${metodeGlobal}`);
+                if (targetBox) {
+                    targetBox.classList.remove('hidden'); // Menghapus class hidden agar muncul
+                }
+            }
+        });
+
+        // Fungsi opsional untuk mengirim pesan otomatis ke admin WhatsApp setelah bayar
+        function konfirmasiWA() {
+            const nomorAdmin = "6281234567890"; // Ganti dengan nomor WA rental Anda
+            const pesan = `Halo Masby Rental, saya sudah melakukan pengisian form sewa untuk mobil *${decodeURIComponent(namaMobilGlobal)}* menggunakan metode pembayaran *${metodeGlobal.toUpperCase()}*. Mohon bantu pengecekannya.`;
+            window.open(`https://wa.me/${nomorAdmin}?text=${encodeURIComponent(pesan)}`, '_blank');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>masby.rental - Jasa Rental Mobil Termurah & Terpercaya</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Animasi Transisi Otomatis Pada Banner */
+        .slide {
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            position: absolute;
+            inset: 0;
+        }
+        .slide.active {
+            opacity: 1;
+            position: relative;
+        }
+        /* Animasi Setiap Kursor Mengarah ke Pilihan Armada */
+        .car-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .car-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- TOP BAR -->
+    <div class="bg-amber-500 text-white text-sm py-2 px-4 hidden md:block">
+        <div class="container mx-auto flex justify-between items-center">
+            <div>
+            </div>
+            <div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-black text-amber-500 tracking-wider">
+                masby<span class="text-gray-900">.rental</span>
+            </a>
+            <nav class="hidden md:flex space-x-6 font-semibold text-gray-700">
+                <a href="#home" class="hover:text-amber-500 transition">Home</a>
+                <a href="katalog.html" class="hover:text-amber-500 transition">Armada</a>
+                <a href="#layanan" class="hover:text-amber-500 transition">Layanan</a>
+                <a href="#kontak" class="hover:text-amber-500 transition">Kontak</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN BANNER SECTION (Boxed, Curved, and Focus on Image) -->
+    <section id="home" class="py-8 bg-white">
+        <div class="container mx-auto px-4 max-w-6xl">
+            
+            <!-- Banner Container dengan Radius Simetris -->
+            <div class="relative bg-gray-200 rounded-2xl md:rounded-3xl overflow-hidden shadow-lg h-[250px] sm:h-[350px] md:h-[480px]">
+                
+                <!-- Slide 1 -->
+                <div class="slide active bg-cover bg-center w-full h-full" style="background-image: url('https://indomobilindo.com/wp-content/uploads/2023/01/Toyota-Alphard-2.5-G-2018.webp');">
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="slide bg-cover bg-center w-full h-full" style="background-image: url('https://moladin.com/wp-content/uploads/2025/11/modifikasi-innova-reborn-Moladin.webp');">
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="slide bg-cover bg-center w-full h-full" style="background-image: url('https://jakartarentbus.com/wp-content/uploads/2024/11/alasan-memilih-mobil-Hiace.png');">
+                </div>
+
+                <!-- Slide 4 -->
+                <div class="slide bg-cover bg-center w-full h-full" style="background-image: url('https://asset.tribunnews.com/FT6HUc48GJo-tnAzmFkV46YZQu4=/1200x675/filters:upscale():quality(30):format(webp):focal(0.5x0.5:0.5x0.5)/babel/foto/bank/originals/20260220_Toyota-New-Fortuner.jpg');">
+                </div>
+
+            </div>
+
+            <!-- KONTROL & TOMBOL AKSI -->
+            <div class="mt-6 flex flex-col items-center gap-4">
+                
+                <!-- Indikator Slider (Titik-titik) -->
+                <div class="flex space-x-3">
+                    <button class="w-3 h-3 rounded-full bg-amber-500 bg-opacity-100 indicator" onclick="currentSlide(0)"></button>
+                    <button class="w-3 h-3 rounded-full bg-amber-500 bg-opacity-30 indicator" onclick="currentSlide(1)"></button>
+                    <button class="w-3 h-3 rounded-full bg-amber-500 bg-opacity-30 indicator" onclick="currentSlide(2)"></button>
+                    <button class="w-3 h-3 rounded-full bg-amber-500 bg-opacity-30 indicator" onclick="currentSlide(3)"></button>
+                </div>
+
+                <!-- Teks Utama & Tombol Aksi di Bawah Banner -->
+                <div class="text-center max-w-2xl mt-2">
+                    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 mb-3">
+                        Liburan & Bisnis Lancar Bersama <span class="text-amber-500">Masby.rental</span>
+                    </h1>
+                    <p class="text-gray-600 text-sm md:text-base mb-6">
+                        Menyediakan berbagai jenis armada terawat dengan harga terjangkau. Layanan sewa mobil lepas kunci atau dengan driver profesional siap menemani perjalanan Anda.
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <a href="katalog.html" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-8 rounded-xl transition shadow-md">
+                            Lihat Semua Pilihan Armada
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- KEUNGGULAN KAMI -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-6 bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl"><i class="fas fa-car"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Armada Terbaru & Bersih</h3>
+                    <p class="text-gray-600 text-sm">Kondisi mesin selalu diservis berkala and kabin dijamin wangi serta bersih demi kenyamanan Anda.</p>
+                </div>
+                <div class="p-6 bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl"><i class="fas fa-wallet"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Harga Terbaik</h3>
+                    <p class="text-gray-600 text-sm">Tarif sewa kompetitif dan transparan tanpa ada biaya tersembunyi yang merugikan kantong Anda.</p>
+                </div>
+                <div class="p-6 bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl"><i class="fas fa-user-shield"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Driver Profesional</h3>
+                    <p class="text-gray-600 text-sm">Driver kami berpengalaman, ramah, menguasai rute jalan, dan selalu mengutamakan keselamatan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DAFTAR ARMADA (4 MOBIL UTAMA) -->
+    <section id="armada" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <h2 class="text-3xl font-extrabold mb-4">Pilihan Armada Terbaik</h2>
+                <p class="text-gray-600">Pilih mobil yang sesuai dengan kebutuhan perjalanan Anda. Arahkan kursor pada kartu mobil untuk melihat detail.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Mobil 1: Toyota Avanza -->
+                <div class="car-card bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/2022_Toyota_Avanza_1.5_G_Toyota_Safety_Sense_W101RE_%2820220403%29.jpg/330px-2022_Toyota_Avanza_1.5_G_Toyota_Safety_Sense_W101RE_%2820220403%29.jpg" alt="Toyota Avanza" class="w-full h-40 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold mb-1">Toyota Avanza</h3>
+                        <div class="flex gap-3 text-xs text-gray-500 mb-3"><span><i class="fas fa-user-friends"></i> 7 Kursi</span><span><i class="fas fa-cog"></i> M/T</span></div>
+                        <div class="flex justify-between items-center pt-2 border-t border-gray-100">
+                            <div><span class="text-xs text-gray-400 block">Mulai dari</span><span class="text-base font-black text-amber-500">Rp 350.000</span></div>
+                            <!-- Diubah ke sewa.html dengan parameter data Avanza -->
+                            <a href="sewa.html?mobil=Toyota Avanza&harga=350000" class="bg-amber-500 text-white font-bold py-1.5 px-3 rounded-lg text-xs hover:bg-amber-600 transition">Sewa</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobil 2: Toyota Innova Reborn -->
+                <div class="car-card bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200">
+                    <img src="https://moladin.com/wp-content/uploads/2025/11/modifikasi-innova-reborn-Moladin.webp" alt="Innova Reborn" class="w-full h-40 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold mb-1">Toyota Innova Reborn</h3>
+                        <div class="flex gap-3 text-xs text-gray-500 mb-3"><span><i class="fas fa-user-friends"></i> 7 Kursi</span><span><i class="fas fa-cog"></i> A/T</span></div>
+                        <div class="flex justify-between items-center pt-2 border-t border-gray-100">
+                            <div><span class="text-xs text-gray-400 block">Mulai dari</span><span class="text-base font-black text-amber-500">Rp 650.000</span></div>
+                            <!-- Diubah ke sewa.html dengan parameter data Innova -->
+                            <a href="sewa.html?mobil=Toyota Innova Reborn&harga=650000" class="bg-amber-500 text-white font-bold py-1.5 px-3 rounded-lg text-xs hover:bg-amber-600 transition">Sewa</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobil 3: Hiace Commuter -->
+                <div class="car-card bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200">
+                    <img src="https://skycitytrans.com/wp-content/uploads/2024/05/Harga-Hiace-Commuter-1.webp" alt="Toyota Hiace" class="w-full h-40 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold mb-1">Hiace Commuter</h3>
+                        <div class="flex gap-3 text-xs text-gray-500 mb-3"><span><i class="fas fa-user-friends"></i> 15 Kursi</span><span><i class="fas fa-cog"></i> M/T</span></div>
+                        <div class="flex justify-between items-center pt-2 border-t border-gray-100">
+                            <div><span class="text-xs text-gray-400 block">Mulai dari</span><span class="text-base font-black text-amber-500">Rp 1.100.000</span></div>
+                            <!-- Diubah ke sewa.html dengan parameter data Hiace -->
+                            <a href="sewa.html?mobil=Hiace Commuter&harga=1100000" class="bg-amber-500 text-white font-bold py-1.5 px-3 rounded-lg text-xs hover:bg-amber-600 transition">Sewa</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobil 4: Toyota Alphard -->
+                <div class="car-card bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200">
+                    <img src="https://www.storage.importautos.com.au/blog-image/77/alphard%202.jpg" alt="Toyota Alphard" class="w-full h-40 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold mb-1">Toyota Alphard</h3>
+                        <div class="flex gap-3 text-xs text-gray-500 mb-3"><span><i class="fas fa-user-friends"></i> 7 Kursi</span><span><i class="fas fa-cog"></i> A/T</span></div>
+                        <div class="flex justify-between items-center pt-2 border-t border-gray-100">
+                            <div><span class="text-xs text-gray-400 block">Mulai dari</span><span class="text-base font-black text-amber-500">Rp 2.500.000</span></div>
+                            <!-- Diubah ke sewa.html dengan parameter data Alphard -->
+                            <a href="sewa.html?mobil=Toyota Alphard&harga=2500000" class="bg-amber-500 text-white font-bold py-1.5 px-3 rounded-lg text-xs hover:bg-amber-600 transition">Sewa</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Link Tambahan untuk Melihat Semua Mobil di katalog.html -->
+            <div class="text-center mt-10">
+                <a href="katalog.html" class="inline-flex items-center gap-2 text-amber-500 hover:text-amber-600 font-bold transition">
+                    Lihat Pilihan Mobil Lainnya <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- LAYANAN KAMI -->
+    <section id="layanan" class="py-16 bg-white">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold mb-4">Layanan Terbaik Kami</h2>
+                <p class="text-gray-600">Apapun kebutuhan transportasi Anda, kami punya solusinya.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="flex gap-4 items-start">
+                    <div class="bg-amber-500 text-white p-3 rounded-xl text-xl"><i class="fas fa-map-marked-alt"></i></div>
+                    <div>
+                        <h4 class="text-lg font-bold mb-1">Sewa Mobil City Tour</h4>
+                        <p class="text-gray-600 text-sm">Paket keliling kota, tempat wisata, kuliner, dan pusat perbelanjaan dengan santai.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 items-start">
+                    <div class="bg-amber-500 text-white p-3 rounded-xl text-xl"><i class="fas fa-briefcase"></i></div>
+                    <div>
+                        <h4 class="text-lg font-bold mb-1">Sewa Mobil Dinas / Bisnis</h4>
+                        <p class="text-gray-600 text-sm">Layanan eksklusif untuk kebutuhan kunjungan kerja instansi, dinas, maupun perusahaan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="kontak" class="bg-gray-900 text-gray-300 pt-16 pb-8 border-t-4 border-amber-500">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+            <div>
+                <a href="#" class="text-2xl font-black text-amber-500 tracking-wider block mb-4">
+                    masby<span class="text-white">.rental</span>
+                </a>
+                <p class="text-sm leading-relaxed text-gray-400">
+                    Penyedia jasa transportasi terpercaya. Kami siap memberikan pengalaman perjalanan terbaik, aman, nyaman dengan harga yang bersahabat untuk Anda.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-lg mb-4">Kontak Kami</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><i class="fas fa-map-marker-alt text-amber-500 mr-2"></i> Jl. Malioboro No. 123, Yogyakarta</li>
+                    <li><i class="fas fa-phone-alt text-amber-500 mr-2"></i> +62 812-3456-7890</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-lg mb-4">Metode Pembayaran</h4>
+                <div class="flex gap-2 text-2xl text-gray-500">
+                    <i class="fab fa-cc-visa hover:text-white transition"></i>
+                    <i class="fab fa-cc-mastercard hover:text-white transition"></i>
+                    <i class="fas fa-university hover:text-white transition"></i>
+                </div>
+            </div>
+        </div>
+        <hr class="border-gray-800">
+        <div class="container mx-auto px-4 pt-6 text-center text-xs text-gray-500">
+            <p>&copy; 2026 masby.rental. Hak Cipta Dilindungi Undang-Undang.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR AUTOMATIC SLIDER -->
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const indicators = document.querySelectorAll('.indicator');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            if (index >= totalSlides) currentSlideIndex = 0;
+            else if (index < 0) currentSlideIndex = totalSlides - 1;
+            else currentSlideIndex = index;
+
+            slides.forEach((slide, i) => {
+                if (i === currentSlideIndex) {
+                    slide.classList.add('active');
+                    indicators[i].classList.replace('bg-opacity-30', 'bg-opacity-100');
+                } else {
+                    slide.classList.remove('active');
+                    indicators[i].classList.replace('bg-opacity-100', 'bg-opacity-30');
+                }
+            });
+        }
+
+        function currentSlide(index) {
+            showSlide(index);
+            resetTimer();
+        }
+
+        // Perganti slide otomatis setiap 5 detik
+        let slideTimer = setInterval(() => {
+            showSlide(currentSlideIndex + 1);
+        }, 5000);
+
+        function resetTimer() {
+            clearInterval(slideTimer);
+            slideTimer = setInterval(() => {
+                showSlide(currentSlideIndex + 1);
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
